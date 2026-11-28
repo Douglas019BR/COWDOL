@@ -169,6 +169,39 @@ export default function Portfolio() {
         )}
       </Paper>
 
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        {parsed?.errors?.length > 0 && (
+          <Alert severity="warning">
+            <AlertTitle>{t('errors.validationTitle')}</AlertTitle>
+            {parsed.errors.map((error, index) => (
+              <Typography key={`${error.row}-${index}`} variant="body2">
+                {error.row > 0 ? `${t('errors.row')} ${error.row}: ` : ''}
+                {error.messages
+                  .map((message) => t(`errors.${message}`, error.params ?? {}))
+                  .join(' ')}
+              </Typography>
+            ))}
+          </Alert>
+        )}
+        {loading && (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <CircularProgress size={24} />
+            <Typography>{t('portfolio.analysing')}</Typography>
+          </Box>
+        )}
+        {apiError && <Alert severity="error">{apiError}</Alert>}
+        {failed.length > 0 && (
+          <Alert severity="warning">
+            <AlertTitle>{t('errors.processingTitle')}</AlertTitle>
+            {failed.map((holding) => (
+              <Typography key={holding.symbol} variant="body2">
+                {holding.symbol}: {holding.error}
+              </Typography>
+            ))}
+          </Alert>
+        )}
+      </Box>
+
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs
           value={tab}
@@ -177,49 +210,36 @@ export default function Portfolio() {
           variant="scrollable"
           scrollButtons="auto"
         >
-          <Tab label={t('tabs.overview')} />
-          <Tab label={t('tabs.sectors')} />
-          <Tab label={t('tabs.risk')} />
-          <Tab label={t('tabs.insights')} />
+          <Tab
+            id="portfolio-tab-0"
+            aria-controls="portfolio-panel-0"
+            label={t('tabs.overview')}
+          />
+          <Tab
+            id="portfolio-tab-1"
+            aria-controls="portfolio-panel-1"
+            label={t('tabs.sectors')}
+          />
+          <Tab
+            id="portfolio-tab-2"
+            aria-controls="portfolio-panel-2"
+            label={t('tabs.risk')}
+          />
+          <Tab
+            id="portfolio-tab-3"
+            aria-controls="portfolio-panel-3"
+            label={t('tabs.insights')}
+          />
         </Tabs>
       </Box>
 
       {tab === 0 && (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}>
-          {parsed?.errors?.length > 0 && (
-            <Alert severity="warning">
-              <AlertTitle>{t('errors.validationTitle')}</AlertTitle>
-              {parsed.errors.map((error, index) => (
-                <Typography key={`${error.row}-${index}`} variant="body2">
-                  {error.row > 0 ? `${t('errors.row')} ${error.row}: ` : ''}
-                  {error.messages
-                    .map((message) => t(`errors.${message}`, error.params ?? {}))
-                    .join(' ')}
-                </Typography>
-              ))}
-            </Alert>
-          )}
-
-          {loading && (
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              <CircularProgress size={24} />
-              <Typography>{t('portfolio.analysing')}</Typography>
-            </Box>
-          )}
-
-          {apiError && <Alert severity="error">{apiError}</Alert>}
-
-          {failed.length > 0 && (
-            <Alert severity="warning">
-              <AlertTitle>{t('errors.processingTitle')}</AlertTitle>
-              {failed.map((holding) => (
-                <Typography key={holding.symbol} variant="body2">
-                  {holding.symbol}: {holding.error}
-                </Typography>
-              ))}
-            </Alert>
-          )}
-
+        <Box
+          role="tabpanel"
+          id="portfolio-panel-0"
+          aria-labelledby="portfolio-tab-0"
+          sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}
+        >
       {successful.length > 0 && (
         <>
           <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
@@ -298,13 +318,23 @@ export default function Portfolio() {
       )}
 
       {tab === 1 && (
-        <Box sx={{ mt: 2 }}>
+        <Box
+          role="tabpanel"
+          id="portfolio-panel-1"
+          aria-labelledby="portfolio-tab-1"
+          sx={{ mt: 2 }}
+        >
           <SectorAllocation holdings={holdings} partial={failed.length > 0} />
         </Box>
       )}
 
       {tab === 2 && (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
+        <Box
+          role="tabpanel"
+          id="portfolio-panel-2"
+          aria-labelledby="portfolio-tab-2"
+          sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}
+        >
           <Button
             variant="contained"
             onClick={handleRisk}
@@ -317,7 +347,12 @@ export default function Portfolio() {
       )}
 
       {tab === 3 && (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}>
+        <Box
+          role="tabpanel"
+          id="portfolio-panel-3"
+          aria-labelledby="portfolio-tab-3"
+          sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}
+        >
           <RankingSection holdings={successful} />
           <RecommendationSection holdings={successful} />
         </Box>
