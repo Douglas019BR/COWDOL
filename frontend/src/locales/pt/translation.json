@@ -11,6 +11,12 @@
   "common": {
     "cancel": "Cancelar"
   },
+  "tabs": {
+    "overview": "Visão geral",
+    "sectors": "Setores",
+    "risk": "Risco",
+    "insights": "Insights"
+  },
   "language": {
     "label": "Idioma",
     "en": "EN",
@@ -21,6 +27,7 @@
     "upload": "Enviar CSV",
     "uploadHint": "Separado por vírgula ou ponto e vírgula, máximo 1 MB",
     "preview": "Ativos lidos ({{count}})",
+    "tabsLabel": "Seções da análise da carteira",
     "analyse": "Analisar carteira",
     "analysing": "Buscando dados de mercado..."
   },

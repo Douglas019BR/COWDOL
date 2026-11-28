@@ -11,6 +11,12 @@
   "common": {
     "cancel": "Cancel"
   },
+  "tabs": {
+    "overview": "Overview",
+    "sectors": "Sectors",
+    "risk": "Risk",
+    "insights": "Insights"
+  },
   "language": {
     "label": "Language",
     "en": "EN",
@@ -21,6 +27,7 @@
     "upload": "Upload CSV",
     "uploadHint": "Comma or semicolon separated, maximum 1 MB",
     "preview": "Parsed holdings ({{count}})",
+    "tabsLabel": "Portfolio analysis sections",
     "analyse": "Analyse portfolio",
     "analysing": "Fetching market data..."
   },

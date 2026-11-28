@@ -58,6 +58,36 @@ describe('Portfolio', () => {
     expect(screen.queryByText('STALE')).not.toBeInTheDocument();
   });
 
+  it('shows one analysis section at a time', async () => {
+    render(
+      <MemoryRouter>
+        <Portfolio />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('upload'));
+    fireEvent.click(screen.getByText(/Analyse portfolio|Analisar carteira/));
+    resolvers.at(-1)({
+      holdings: [
+        {
+          symbol: 'PETR4.sa',
+          amount: 1,
+          purchase_total: 10,
+          current_value: 12,
+          value_difference: 2,
+          total_dividends: 0,
+          balance: 2,
+          currency: 'BRL',
+        },
+      ],
+    });
+    await waitFor(() =>
+      expect(screen.getByText(/Total invested/i)).toBeInTheDocument(),
+    );
+    expect(screen.queryByText(/Allocation by sector/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /Risk|Risco/i }));
+    expect(screen.getByText(/Analyse risk/i)).toBeInTheDocument();
+  });
+
   it('shows allocation when every market-data lookup fails', async () => {
     render(
       <MemoryRouter>
@@ -82,6 +112,7 @@ describe('Portfolio', () => {
         },
       ],
     });
+    fireEvent.click(screen.getByRole('tab', { name: /Sectors|Setores/i }));
     await waitFor(() =>
       expect(screen.getByText(/Allocation by sector/i)).toBeInTheDocument(),
     );

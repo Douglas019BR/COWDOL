@@ -14,6 +14,8 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Tab,
+  Tabs,
   TextField,
   Typography,
 } from '@mui/material';
@@ -61,6 +63,7 @@ export default function Portfolio() {
   const [saveName, setSaveName] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
+  const [tab, setTab] = useState(0);
   const profitRequestId = useRef(0);
   const riskRequestId = useRef(0);
 
@@ -159,13 +162,6 @@ export default function Portfolio() {
             >
               {t('portfolio.analyse')}
             </Button>
-            <Button
-              variant="outlined"
-              onClick={handleRisk}
-              disabled={riskLoading}
-            >
-              {t('risk.analyse')}
-            </Button>
             <Button variant="outlined" onClick={() => setSaveOpen(true)}>
               {t('saved.save')}
             </Button>
@@ -173,42 +169,56 @@ export default function Portfolio() {
         )}
       </Paper>
 
-      {parsed?.errors?.length > 0 && (
-        <Alert severity="warning">
-          <AlertTitle>{t('errors.validationTitle')}</AlertTitle>
-          {parsed.errors.map((error, index) => (
-            <Typography key={`${error.row}-${index}`} variant="body2">
-              {error.row > 0 ? `${t('errors.row')} ${error.row}: ` : ''}
-              {error.messages
-                .map((message) => t(`errors.${message}`, error.params ?? {}))
-                .join(' ')}
-            </Typography>
-          ))}
-        </Alert>
-      )}
+      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs
+          value={tab}
+          onChange={(event, value) => setTab(value)}
+          aria-label={t('portfolio.tabsLabel')}
+          variant="scrollable"
+          scrollButtons="auto"
+        >
+          <Tab label={t('tabs.overview')} />
+          <Tab label={t('tabs.sectors')} />
+          <Tab label={t('tabs.risk')} />
+          <Tab label={t('tabs.insights')} />
+        </Tabs>
+      </Box>
 
-      {loading && (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <CircularProgress size={24} />
-          <Typography>{t('portfolio.analysing')}</Typography>
-        </Box>
-      )}
+      {tab === 0 && (
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}>
+          {parsed?.errors?.length > 0 && (
+            <Alert severity="warning">
+              <AlertTitle>{t('errors.validationTitle')}</AlertTitle>
+              {parsed.errors.map((error, index) => (
+                <Typography key={`${error.row}-${index}`} variant="body2">
+                  {error.row > 0 ? `${t('errors.row')} ${error.row}: ` : ''}
+                  {error.messages
+                    .map((message) => t(`errors.${message}`, error.params ?? {}))
+                    .join(' ')}
+                </Typography>
+              ))}
+            </Alert>
+          )}
 
-      {apiError && <Alert severity="error">{apiError}</Alert>}
+          {loading && (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <CircularProgress size={24} />
+              <Typography>{t('portfolio.analysing')}</Typography>
+            </Box>
+          )}
 
-      {failed.length > 0 && (
-        <Alert severity="warning">
-          <AlertTitle>{t('errors.processingTitle')}</AlertTitle>
-          {failed.map((holding) => (
-            <Typography key={holding.symbol} variant="body2">
-              {holding.symbol}: {holding.error}
-            </Typography>
-          ))}
-        </Alert>
-      )}
+          {apiError && <Alert severity="error">{apiError}</Alert>}
 
-      <SectorAllocation holdings={holdings} partial={failed.length > 0} />
-      <RiskSection risk={risk} error={riskError} loading={riskLoading} />
+          {failed.length > 0 && (
+            <Alert severity="warning">
+              <AlertTitle>{t('errors.processingTitle')}</AlertTitle>
+              {failed.map((holding) => (
+                <Typography key={holding.symbol} variant="body2">
+                  {holding.symbol}: {holding.error}
+                </Typography>
+              ))}
+            </Alert>
+          )}
 
       {successful.length > 0 && (
         <>
@@ -282,10 +292,35 @@ export default function Portfolio() {
               </TableBody>
             </Table>
           </Paper>
+        </>
+      )}
+        </Box>
+      )}
 
+      {tab === 1 && (
+        <Box sx={{ mt: 2 }}>
+          <SectorAllocation holdings={holdings} partial={failed.length > 0} />
+        </Box>
+      )}
+
+      {tab === 2 && (
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
+          <Button
+            variant="contained"
+            onClick={handleRisk}
+            disabled={riskLoading || !parsed?.holdings?.length}
+          >
+            {t('risk.analyse')}
+          </Button>
+          <RiskSection risk={risk} error={riskError} loading={riskLoading} />
+        </Box>
+      )}
+
+      {tab === 3 && (
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mt: 2 }}>
           <RankingSection holdings={successful} />
           <RecommendationSection holdings={successful} />
-        </>
+        </Box>
       )}
 
       <Dialog open={saveOpen} onClose={() => setSaveOpen(false)}>
