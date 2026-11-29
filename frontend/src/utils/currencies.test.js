@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { formatBid, parseCurrencyResponse } from './currencies';
+import { CURRENCY_URL, formatBid, parseCurrencyResponse } from './currencies';
+
+describe('CURRENCY_URL', () => {
+  it('uses the pair format required by the API', () => {
+    expect(CURRENCY_URL).toContain('USD-BRL,EUR-BRL,BTC-BRL');
+    expect(CURRENCY_URL).not.toContain('USDBRL');
+  });
+});
 
 describe('parseCurrencyResponse', () => {
   it('returns only valid quotes', () => {
