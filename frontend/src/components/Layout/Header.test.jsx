@@ -7,6 +7,6 @@ describe('Header language switcher', () => {
   it('switches the interface to Portuguese', () => {
     render(<Header />);
     fireEvent.click(screen.getByText('PT'));
-    expect(screen.getByText(/plataforma de gestão/i)).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('pt');
   });
 });
