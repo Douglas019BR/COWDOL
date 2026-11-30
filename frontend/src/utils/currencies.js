@@ -8,7 +8,7 @@ export const CURRENCY_PAIRS = [
   'JPY',
 ];
 
-export const CURRENCY_URL = `https://economia.awesomeapi.com.br/last/${CURRENCY_PAIRS.map((code) => `${code}BRL`).join(',')}`;
+export const CURRENCY_URL = `https://economia.awesomeapi.com.br/last/${CURRENCY_PAIRS.map((code) => `${code}-BRL`).join(',')}`;
 
 export function formatBid(bid) {
   if (bid !== 0 && Math.abs(bid) < 0.01) return bid.toFixed(4);
