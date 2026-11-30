@@ -5,7 +5,17 @@
     "title": "Your investments, clearly",
     "description": "Upload your portfolio CSV to analyse prices, dividends and profit and loss.",
     "openPortfolio": "Open portfolio",
-    "openSimulator": "Compound interest simulator"
+    "openSimulator": "Compound interest simulator",
+    "openSaved": "Saved portfolios"
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "tabs": {
+    "overview": "Overview",
+    "sectors": "Sectors",
+    "risk": "Risk",
+    "insights": "Insights"
   },
   "language": {
     "label": "Language",
@@ -17,11 +27,23 @@
     "upload": "Upload CSV",
     "uploadHint": "Comma or semicolon separated, maximum 1 MB",
     "preview": "Parsed holdings ({{count}})",
+    "tabsLabel": "Portfolio analysis sections",
     "analyse": "Analyse portfolio",
     "analysing": "Fetching market data..."
   },
   "currency": {
     "label": "Currency rates against BRL"
+  },
+  "saved": {
+    "title": "Saved portfolios",
+    "empty": "No portfolios saved yet.",
+    "name": "Name",
+    "createdAt": "Created at",
+    "actions": "Actions",
+    "load": "Load",
+    "delete": "Delete",
+    "save": "Save portfolio",
+    "saveTitle": "Save this portfolio"
   },
   "risk": {
     "title": "Risk analysis",

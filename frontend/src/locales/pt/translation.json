@@ -5,7 +5,17 @@
     "title": "Seus investimentos, com clareza",
     "description": "Envie o CSV da sua carteira para analisar preços, dividendos e lucro ou prejuízo.",
     "openPortfolio": "Abrir carteira",
-    "openSimulator": "Simulador de juros compostos"
+    "openSimulator": "Simulador de juros compostos",
+    "openSaved": "Carteiras salvas"
+  },
+  "common": {
+    "cancel": "Cancelar"
+  },
+  "tabs": {
+    "overview": "Visão geral",
+    "sectors": "Setores",
+    "risk": "Risco",
+    "insights": "Insights"
   },
   "language": {
     "label": "Idioma",
@@ -17,11 +27,23 @@
     "upload": "Enviar CSV",
     "uploadHint": "Separado por vírgula ou ponto e vírgula, máximo 1 MB",
     "preview": "Ativos lidos ({{count}})",
+    "tabsLabel": "Seções da análise da carteira",
     "analyse": "Analisar carteira",
     "analysing": "Buscando dados de mercado..."
   },
   "currency": {
     "label": "Cotações de moedas em relação ao BRL"
+  },
+  "saved": {
+    "title": "Carteiras salvas",
+    "empty": "Nenhuma carteira salva ainda.",
+    "name": "Nome",
+    "createdAt": "Criada em",
+    "actions": "Ações",
+    "load": "Carregar",
+    "delete": "Excluir",
+    "save": "Salvar carteira",
+    "saveTitle": "Salvar esta carteira"
   },
   "risk": {
     "title": "Análise de risco",
